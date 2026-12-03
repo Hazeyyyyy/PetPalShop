@@ -102,7 +102,8 @@ const createCheckout = async (req, res) => {
         try {
             mayaData = await paymentService.createCheckout(
                 amount,
-                referenceNumber
+                referenceNumber,
+                order_id
             );
 
         } catch (error) {
