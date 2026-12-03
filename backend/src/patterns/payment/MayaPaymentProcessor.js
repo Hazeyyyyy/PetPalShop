@@ -23,14 +23,18 @@ class MayaPaymentProcessor extends BasePaymentProcessor {
                         process.env.MAYA_PUBLIC_KEY + ':'
                     ).toString('base64')
             },
-            body: JSON.stringify({
-                totalAmount: {
-                    value: Number(Number(amount).toFixed(2)),
-                    currency: 'PHP'
-                },
-                requestReferenceNumber: referenceNumber
-            })
-        });
+body: JSON.stringify({
+    totalAmount: {
+        value: Number(Number(amount).toFixed(2)),
+        currency: 'PHP'
+    },
+    requestReferenceNumber: referenceNumber,
+    redirectUrl: {
+        success: 'http://localhost:5173/payment-success',
+        failure: 'http://localhost:5173/payment-cancelled',
+        cancel: 'http://localhost:5173/payment-cancelled'
+    }
+});
 
         const data = await response.json();
 
