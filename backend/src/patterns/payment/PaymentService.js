@@ -3,10 +3,11 @@ class PaymentService {
         this.paymentProcessor = paymentProcessor;
     }
 
-    async createCheckout(amount, referenceNumber) {
+    async createCheckout(amount, referenceNumber, orderId) {
         return await this.paymentProcessor.createCheckout(
             amount,
-            referenceNumber
+            referenceNumber,
+            orderId
         );
     }
 

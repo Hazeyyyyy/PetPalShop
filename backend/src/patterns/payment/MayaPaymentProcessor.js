@@ -11,7 +11,7 @@ class MayaPaymentProcessor extends BasePaymentProcessor {
             'https://pg-sandbox.paymaya.com/payments/v1/payments';
     }
 
-    async createCheckout(amount, referenceNumber) {
+    async createCheckout(amount, referenceNumber, orderId) {
         const response = await fetch(this.checkoutUrl, {
             method: 'POST',
             headers: {
@@ -28,7 +28,12 @@ class MayaPaymentProcessor extends BasePaymentProcessor {
                     value: Number(Number(amount).toFixed(2)),
                     currency: 'PHP'
                 },
-                requestReferenceNumber: referenceNumber
+                requestReferenceNumber: referenceNumber,
+                redirectUrl: {
+                    success: `http://localhost:5173/payment-success?order_id=${encodeURIComponent(orderId)}`,
+                    failure: `http://localhost:5173/payment-cancelled?order_id=${encodeURIComponent(orderId)}`,
+                    cancel: `http://localhost:5173/payment-cancelled?order_id=${encodeURIComponent(orderId)}`
+                }
             })
         });
 
